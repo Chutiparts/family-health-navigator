@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#0e7490">
+<meta name="description" content="ผู้ช่วยครอบครัวไทยที่ใช้บัตรทอง/โรงพยาบาลรัฐ เตรียมข้อมูลก่อนพบหมอ (เดโม · ข้อมูลสมมติ · ไม่ใช่แพทย์ AI)">
+<title>เตรียมข้อมูลก่อนไปโรงพยาบาลรัฐ — สำหรับครอบครัวบัตรทอง (เดโม)</title>
+<style>
+:root{
+ --bg:#f0f4f8;--card:#ffffff;--ink:#0f172a;--mut:#5b6b7f;--line:#e2e8f0;
+ --brand:#0e7490;--brand2:#155e75;--brandink:#ffffff;
+ --g:#15803d;--gbg:#dcfce7;--y:#b45309;--ybg:#fef3c7;
+ --r:#b91c1c;--rbg:#fee2e2;--rln:#fca5a5;--rr:#7f1d1d;--gold:#b45309;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px calc(120px + env(safe-area-inset-bottom));min-height:100vh}
+svg{display:inline-block;vertical-align:middle;flex:0 0 auto}
+header{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brandink);margin:0 -14px 0;padding:11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header .ttl{font-weight:800;font-size:15.5px;letter-spacing:.2px}
+header .sub{font-size:10.5px;opacity:.92;font-weight:400;margin-top:1px}
+.backbtn{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:9px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:5px}
+h1{font-size:24px;margin:14px 0 8px;line-height:1.3;font-weight:800;letter-spacing:-.2px}
+h1.hero{font-size:25px;line-height:1.32}
+h2{font-size:18px;margin:18px 0 8px}
+h3{font-size:15.5px;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--brand);color:#fff;border:0;border-radius:13px;padding:15px 16px;font-size:16.5px;font-weight:800;cursor:pointer;min-height:54px;font-family:inherit;line-height:1.2}
+.btn:active{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.soft{background:#e0f2f7;color:var(--brand2);border:1px solid #b3e0ec}
+.btn.dark{background:#0f172a}
+.btn.gold{background:var(--gold)}.btn.gold:active{background:#92400e}
+.btn.violet{background:#6d28d9}.btn.violet:active{background:#4c1d95}
+.btn.green{background:#16a34a}.btn.green:active{background:#15803d}
+.btn.sm{padding:11px 14px;font-size:14.5px;min-height:46px;width:auto}
+.btn.block{margin:10px 0}
+.btn.big{font-size:18px;min-height:64px;box-shadow:0 4px 14px rgba(14,116,144,.28)}
+.lineBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#06C755;color:#fff;border:0;border-radius:13px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;min-height:50px;font-family:inherit}
+.lineBtn:active{background:#05a648}
+.herosub{font-size:15px;color:#475569;margin:6px 0 2px;line-height:1.55}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.kpi{flex:1;min-width:100px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}
+.kpi .n{font-size:26px;font-weight:900;color:var(--brand2);line-height:1}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:5px}
+.kpi.warn .n{color:#b45309}.kpi.red .n{color:#b91c1c}
+.bigchoice{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.bigchoice button{display:flex;align-items:center;gap:13px;text-align:left;justify-content:flex-start;background:#fff;border:2px solid var(--line);border-left-width:6px;border-radius:16px;padding:16px 15px;cursor:pointer;font-family:inherit;min-height:74px;width:100%;box-shadow:0 2px 7px rgba(15,23,42,.07)}
+.bigchoice button:active{transform:translateY(1px)}
+.bigchoice .ic{flex:0 0 auto;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.bigchoice .tx{flex:1}
+.bigchoice .tx b{font-size:17px;display:block;color:var(--ink);line-height:1.2;font-weight:800}
+.bigchoice .tx span{font-size:12.5px;color:var(--mut);display:block;margin-top:3px}
+.bigchoice .arrow{margin-left:auto;color:#cbd5e1}
+.bc-red{border-left-color:#b91c1c}.bc-red .ic{background:#fee2e2;color:#b91c1c}
+.bc-teal{border-left-color:#0e7490}.bc-teal .ic{background:#cffafe;color:#0e7490}
+.bc-gold{border-left-color:#b45309}.bc-gold .ic{background:#fef3c7;color:#b45309}
+.bc-green{border-left-color:#16a34a}.bc-green .ic{background:#dcfce7;color:#16a34a}
+.bc-blue{border-left-color:#1d4ed8}.bc-blue .ic{background:#dbeafe;color:#1d4ed8}
+.bc-violet{border-left-color:#6d28d9}.bc-violet .ic{background:#ede9fe;color:#6d28d9}
+.bc-slate{border-left-color:#475569}.bc-slate .ic{background:#e2e8f0;color:#475569}
+.flow .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.flow .step:last-child{border-bottom:0}
+.flow .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.flow .ft b{font-size:15.5px;display:block}
+.flow .ft span{font-size:13.5px;color:var(--mut);display:block;margin-top:2px}
+.member{border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;background:#fff}
+.member .top{display:flex;align-items:center;gap:11px}
+.member .av{width:46px;height:46px;border-radius:50%;background:#cffafe;color:#0e7490;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.member .nm{font-weight:800;font-size:16px}.member .ag{font-size:13px;color:var(--mut)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+.badge{font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 10px;display:inline-flex;align-items:center;gap:4px}
+.badge.allergy{background:#fee2e2;color:#b91c1c}.badge.chronic{background:#fef3c7;color:#b45309}.badge.appt{background:#dbeafe;color:#1d4ed8}.badge.right{background:#cffafe;color:#0e7490}
+.kv{font-size:14px;margin:7px 0 0;padding-top:8px;border-top:1px dashed #eef2f6}
+.kv b{color:var(--brand2)}
+.ec{border:2px solid #fca5a5;border-radius:18px;overflow:hidden;margin:14px 0;background:#fff}
+.ec .top{background:#b91c1c;color:#fff;padding:14px 16px}
+.ec .top .nm{font-size:20px;font-weight:900}.ec .top .ag{font-size:13px;opacity:.95}
+.ec .body{padding:15px}
+.ec .row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:15px}
+.ec .row:last-child{border-bottom:0}
+.ec .row .lb{flex:0 0 92px;color:var(--mut);font-weight:600}
+.ec .row .vl{flex:1;font-weight:600}
+.ec .row.hi .vl{color:#b91c1c;font-weight:800}
+.gcard{border:2px solid #fcd34d;border-radius:18px;overflow:hidden;margin:14px 0;background:#fff}
+.gcard .top{background:var(--gold);color:#fff;padding:13px 16px}
+.gcard .top b{font-size:18px}.gcard .top span{font-size:12px;opacity:.95;display:block}
+.gcard .body{padding:14px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.select{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);resize:vertical}
+textarea{min-height:80px;line-height:1.5}
+textarea:focus,input:focus,.select:focus{outline:none;border-color:var(--brand)}
+label{display:block;font-size:14px;color:var(--ink);font-weight:700;margin:13px 0 6px}
+.optrow{display:flex;gap:8px;flex-wrap:wrap}
+.optrow button{flex:1;min-width:80px;border:2px solid var(--line);background:#fff;border-radius:11px;padding:11px 8px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:46px}
+.optrow button.on{border-color:var(--brand);background:#e0f2f7;color:var(--brand2)}
+.brief{background:#ecfeff;border:1px solid #a5f3fc;border-radius:13px;padding:14px;font-size:15px;line-height:1.65;color:#155e75;white-space:pre-wrap;margin:12px 0}
+.doc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;background:#fff}
+.doc .di{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:11px;flex:0 0 auto;color:var(--brand2)}
+.doc .dt{font-weight:700;font-size:14.5px}.doc .dm{font-size:12px;color:var(--mut);margin-top:2px}
+.doc .ph{margin-left:auto;font-size:11px;color:#94a3b8;background:#f1f5f9;border-radius:8px;padding:3px 8px}
+.appt{border-left:4px solid var(--brand);border:1px solid var(--line);border-left-width:4px;border-radius:0 13px 13px 0;padding:12px 14px;margin:10px 0;background:#fff}
+.appt.soon{border-left-color:#b45309}
+.appt .ad{font-weight:800;font-size:15px}.appt .am{font-size:13px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:6px}
+.rights{border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;background:#fff;border-left:5px solid #0e7490}
+.rights .rt{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.rights .rk{font-size:14px;margin:7px 0 0;padding-top:7px;border-top:1px dashed #eef2f6}
+.rights .rk b{color:var(--brand2)}
+ul.clean{margin:6px 0;padding-left:4px;list-style:none}
+ul.clean li{position:relative;padding:5px 0 5px 24px;font-size:14.5px;border-bottom:1px dashed #eef2f6}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li:before{content:"";position:absolute;left:8px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+ul.ask li:before{background:#6d28d9}
+ul.dont li:before{content:"\00D7";background:none;color:var(--r);font-weight:900;font-size:18px;top:3px;left:6px;width:auto;height:auto}
+.note{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--mut)}
+.mockbar{background:#f1f5f9;border:1px dashed #cbd5e1;color:#475569;border-radius:11px;padding:9px 12px;font-size:12px;margin:10px 0;text-align:center}
+.safebar{background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#7f1d1d;line-height:1.55;margin:12px 0;display:flex;gap:8px}
+.safebar b{color:#b91c1c}
+.safebar .si{flex:0 0 auto;color:#b91c1c;margin-top:1px}
+.warmbar{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;border-radius:12px;padding:10px 13px;font-size:13px;margin:11px 0;line-height:1.55;display:flex;gap:8px}
+.warmbar .si{flex:0 0 auto;margin-top:1px}
+.disc{background:#0f172a;color:#cbd5e1;font-size:11.5px;line-height:1.55;padding:11px 14px;text-align:center;border-radius:12px;margin:16px 0 2px}
+.disc b{color:#fca5a5}.disc .em{color:#fde68a;font-weight:800}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(15,23,42,.06);padding-bottom:env(safe-area-inset-bottom,0)}
+.bottomnav button{flex:1;background:none;border:0;padding:8px 1px;font-family:inherit;cursor:pointer;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;min-height:62px;white-space:nowrap}
+.bottomnav button.on{color:var(--brand)}
+.bottomnav button.on .nic{background:#e0f2f7;border-radius:10px}
+.bottomnav .nic{width:34px;height:28px;display:flex;align-items:center;justify-content:center}
+.prog{display:flex;gap:6px;margin:8px 0 14px}
+.prog i{flex:1;height:7px;border-radius:5px;background:#e2e8f0}
+.prog i.on{background:var(--brand)}.prog i.done{background:var(--brand2)}
+.stepno{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:4px}
+.navrow{display:flex;gap:10px;margin-top:16px}
+.navrow .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 20px;border-radius:24px;font-size:14px;font-weight:700;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.mut{color:var(--mut)}.small{font-size:12.5px}.center{text-align:center}
+.pill{display:inline-block;background:#e0f2f7;color:var(--brand2);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <span id="hlogo"></span>
+  <div><div class="ttl">เตรียมข้อมูลก่อนไป รพ.รัฐ</div><div class="sub">สำหรับครอบครัวบัตรทอง · เดโม (ข้อมูลสมมติ)</div></div>
+  <button class="backbtn" id="backbtn" onclick="back()" style="display:none"><span id="backic"></span> กลับ</button>
+ </header>
+ <main id="main"></main>
+ <div class="disc" id="footdisc"></div>
+</div>
+<nav class="bottomnav" id="bnav"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== เตรียมข้อมูลก่อนไป รพ.รัฐ (Family Health Navigator TH) — Demo v1 =====
+   Static · mock 100% · ไม่ใช่แพทย์ AI · ไม่วินิจฉัย · ไม่แนะนำยา
+   ใช้ inline SVG icon ทั้งหมด (ไม่พึ่ง emoji) เพื่อแสดงผลตรงทุกเครื่อง
+========================================================================== */
+var ICONS={
+ hospital:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v4"/><path d="M10 11h4"/>',
+ alert:'<path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h16.9a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ emergency:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ file:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6"/><path d="M9 17h5"/>',
+ idcard:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M14 10h4"/><path d="M14 14h3"/><circle cx="9" cy="11" r="2"/><path d="M6 16.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5"/>',
+ dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+ phone:'<path d="M5 4h4l2 5-2.4 1.5a11 11 0 0 0 5 5L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ message:'<path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ folder:'<path d="M4 5h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
+ book:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M9 7h7"/><path d="M9 11h7"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+ users:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.8"/><path d="M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+ arrow:'<path d="m9 6 6 6-6 6"/>',
+ check:'<path d="m5 12 5 5L20 7"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ printer:'<path d="M6 9V3h12v6"/><rect x="6" y="13" width="12" height="8"/><path d="M6 17H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+ shield:'<path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/>',
+ map:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/>',
+ truck:'<rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>',
+ prep:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',
+ plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
+ star:'<path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.2l5.9-.9z"/>'
+};
+function ic(n,sz,extra){sz=sz||20;return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'>'+(ICONS[n]||'')+'</svg>';}
+
+function $(id){return document.getElementById(id);}
+function esc(s){return (s==null?'':''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(function(){t.classList.remove('show');},1900);}
+function copyText(s){try{navigator.clipboard.writeText(s);toast('คัดลอกแล้ว');}catch(e){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('คัดลอกแล้ว');}catch(_){}document.body.removeChild(ta);}}
+function lineShare(s){window.open('https://line.me/R/msg/text/?'+encodeURIComponent(s),'_blank');}
+
+var SAFE_TXT='ระบบนี้ช่วยจัดข้อมูลและเตรียมคำถามเท่านั้น ไม่วินิจฉัยโรค ไม่แนะนำยา ไม่ตัดสินใจแทนแพทย์ หากฉุกเฉิน โทร 1669 หรือไปโรงพยาบาลทันที';
+var SAFE='<div class="safebar"><span class="si">'+ic('alert',18)+'</span><span>'+SAFE_TXT.replace('1669','<b>1669</b>')+'</span></div>';
+var WARM='<div class="warmbar"><span class="si">'+ic('info',18)+'</span><span>โรงพยาบาลรัฐมีคนไข้จำนวนมาก เวลาคุยกับหมอมีจำกัด — การเตรียมข้อมูลให้พร้อมช่วยให้หมอและพยาบาลเข้าใจได้เร็วขึ้น</span></div>';
+var MOCKBAR='<div class="mockbar">ข้อมูลในหน้านี้เป็น <b>ข้อมูลสมมติ</b> สำหรับเดโม</div>';
+function homeBtn(){return '<button class="btn dark block" onclick="go(\'home\')">'+ic('arrow',18,' style="transform:rotate(180deg)"')+' กลับหน้าหลัก</button>';}
+
+/* ---------- MOCK DATA ---------- */
+var DATA={
+ members:[
+  {id:'p1',name:'คุณพ่อ สมชาย (ตัวอย่าง)',role:'พ่อ',age:72,
+   caretaker:'ลูกชายตัวอย่าง',phone:'08x-xxx-xxxx (ตัวอย่าง)',
+   allergy:['Penicillin'],chronic:['ความดันโลหิตสูง','เบาหวาน'],
+   meds:['ยาความดัน (ตัวอย่าง)','ยาเบาหวาน (ตัวอย่าง)'],
+   history:'เคยผ่าตัดต้อกระจก 2562 (ตัวอย่าง)',note:'ใบนัดอยู่ในแฟ้มสีฟ้า (ตัวอย่าง)',
+   right:{type:'บัตรทอง (สิทธิหลักประกันสุขภาพแห่งชาติ)',hospital:'โรงพยาบาลตัวอย่าง',primary:'รพ.สต.ตัวอย่าง / ศูนย์บริการตัวอย่าง',phone:'0-xxxx-xxxx (ตัวอย่าง)',hotline:'สายด่วน สปสช. 1330'}},
+  {id:'p2',name:'คุณแม่ มาลี (ตัวอย่าง)',role:'แม่',age:68,
+   caretaker:'ลูกชายตัวอย่าง',phone:'08x-xxx-xxxx (ตัวอย่าง)',
+   allergy:['ไม่ทราบ'],chronic:['ไขมันในเลือดสูง'],meds:['ยาลดไขมัน (ตัวอย่าง)'],
+   history:'-',note:'-',
+   right:{type:'ประกันสังคม',hospital:'รพ.ตามสิทธิประกันสังคม (ตัวอย่าง)',primary:'-',phone:'0-xxxx-xxxx (ตัวอย่าง)',hotline:'สายด่วนประกันสังคม 1506'}},
+  {id:'p3',name:'ลูกชายตัวอย่าง (ผู้ดูแล)',role:'ผู้ดูแล',age:40,
+   caretaker:'-',phone:'08x-xxx-xxxx (ตัวอย่าง)',
+   allergy:[],chronic:[],meds:[],history:'-',note:'ผู้ดูแลหลักของพ่อแม่ (ตัวอย่าง)',
+   right:{type:'ประกันสุขภาพเอกชน / สิทธิข้าราชการ (ตัวอย่าง)',hospital:'รพ.เอกชนตัวอย่าง',primary:'-',phone:'0-xxxx-xxxx (ตัวอย่าง)',hotline:'-'}}
+ ],
+ prepDocs:['บัตรประชาชน','บัตรทอง / บัตรแสดงสิทธิ','ใบนัดครั้งนี้','ใบยาเดิม / ซองยา','ผลตรวจครั้งก่อน','สมุดประจำตัวผู้ป่วย (ถ้ามี)'],
+ appts:[
+  {who:'คุณพ่อ สมชาย (ตัวอย่าง)',date:'จันทร์ 6 ก.ค. 2569 · 09:00',place:'โรงพยาบาลตัวอย่าง',dept:'อายุรกรรม',prep:'งดน้ำงดอาหารก่อนเจาะเลือด · พกยาประจำ · เอาใบนัดในแฟ้มสีฟ้าไปด้วย',by:'ลูกชายตัวอย่าง',soon:true},
+  {who:'คุณแม่ มาลี (ตัวอย่าง)',date:'พุธ 22 ก.ค. 2569 · 13:30',place:'คลินิกตัวอย่าง',dept:'ตรวจไขมัน',prep:'นำผลตรวจครั้งก่อนไปด้วย',by:'ลูกชายตัวอย่าง',soon:false}
+ ],
+ docs:[
+  {cat:'ใบยา / ซองยา',icon:'file',n:2},{cat:'ผลตรวจ',icon:'file',n:1},{cat:'ใบนัด',icon:'calendar',n:2},
+  {cat:'บัตรแสดงสิทธิ',icon:'idcard',n:1},{cat:'บัตรประกัน',icon:'idcard',n:1},{cat:'เอกสารโรงพยาบาล',icon:'hospital',n:1}
+ ]
+};
+
+/* ---------- router ---------- */
+var HIST=[],CUR='home';
+var NAV=[['home','หน้าหลัก','hospital'],['emergency','ข้อมูลฉุกเฉิน','alert'],['summary','สรุปให้หมอ','file'],['rights','สิทธิรักษา','idcard'],['more','เพิ่มเติม','dots']];
+function renderNav(){var h='';NAV.forEach(function(n){h+='<button data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span class="nic">'+ic(n[2],22)+'</span>'+n[1]+'</button>';});$('bnav').innerHTML=h;}
+function setNav(v){document.querySelectorAll('#bnav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-nav')===v);});}
+function go(v,push){
+ if(push!==false)HIST.push(CUR);CUR=v;window.scrollTo(0,0);
+ $('backbtn').style.display=(v==='home')?'none':'flex';
+ setNav(NAV.map(function(n){return n[0];}).indexOf(v)>=0?v:'');
+ var fns={home:vHome,members:vMembers,emergency:vEmergency,summary:vSummary,goldbrief:vGoldBrief,brief:vBrief,second:vSecond,caregiver:vCaregiver,rights:vRights,docs:vDocs,appts:vAppts,howto:vHowto,privacy:vPrivacy,feedback:vFeedback,more:vMore};
+ $('main').innerHTML=(fns[v]||vHome)();
+}
+function back(){var p=HIST.pop();go(p||'home',false);}
+function curMemberById(id){return DATA.members.filter(function(x){return x.id===id;})[0]||DATA.members[0];}
+
+/* ---------- 1. HOME ---------- */
+function vHome(){
+ var allergy=DATA.members.filter(function(m){return m.allergy.some(function(a){return a&&a!=='ไม่ทราบ';});}).length;
+ var chronic=DATA.members.filter(function(m){return m.chronic.length>0;}).length;
+ var soon=DATA.appts.filter(function(a){return a.soon;}).length;
+ var h='<h1 class="hero">ไปโรงพยาบาลรัฐครั้งหน้า<br>ไม่ต้องเริ่มเล่าใหม่ทุกครั้ง</h1>'+
+  '<p class="herosub">ช่วยครอบครัวเตรียมข้อมูลบัตรทอง ยาเดิม แพ้ยา อาการล่าสุด และคำถามที่ควรถามหมอ ให้พร้อมก่อนถึงคิวตรวจ</p>'+WARM;
+ h+='<div class="kpis">'+
+   '<div class="kpi"><div class="n">'+DATA.members.length+'</div><div class="l">คนในบ้าน</div></div>'+
+   '<div class="kpi red"><div class="n">'+allergy+'</div><div class="l">คนที่มีแพ้ยา</div></div>'+
+   '<div class="kpi warn"><div class="n">'+chronic+'</div><div class="l">คนมีโรคประจำตัว</div></div>'+
+   '<div class="kpi"><div class="n">'+soon+'</div><div class="l">นัดใกล้ถึง</div></div>'+
+   '</div>';
+ // ONE dominant primary action
+ h+='<button class="btn gold big block" onclick="go(\'goldbrief\')">'+ic('bolt',22)+' สรุปให้หมอ 30 วินาที</button>';
+ h+='<p class="small mut center" style="margin:-2px 0 10px">เริ่มที่นี่ก่อนไปโรงพยาบาล</p>';
+ // secondary
+ h+='<div class="bigchoice">'+
+   '<button class="bc-teal" onclick="go(\'rights\')"><span class="ic">'+ic('idcard',24)+'</span><span class="tx"><b>เตรียมเอกสารไป รพ.</b><span>สิทธิรักษา + เอกสารที่ควรพกไป</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-green" onclick="go(\'caregiver\')"><span class="ic">'+ic('message',24)+'</span><span class="tx"><b>ส่งข้อมูลให้ลูกหลาน</b><span>สร้างข้อความ LINE ให้คนที่พาไป รพ.</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-violet" onclick="go(\'second\')"><span class="ic">'+ic('search',24)+'</span><span class="tx"><b>ถามความเห็นหมออีกแห่ง</b><span>จัดคำถาม + ข้อมูล สำหรับปรึกษาเพิ่ม</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '</div>';
+ // workflow
+ h+='<div class="card"><h3>'+ic('map',18)+' 3 ช่วง รอบการไปหาหมอ</h3><div class="flow">'+
+   '<div class="step"><div class="num">1</div><div class="ft"><b>ก่อนไป รพ.</b><span>เตรียมบัตรประชาชน บัตรทอง ใบนัด ใบยา และผลตรวจ</span></div></div>'+
+   '<div class="step"><div class="num">2</div><div class="ft"><b>ระหว่างพบหมอ</b><span>เปิดสรุป 1 หน้าให้หมอ/พยาบาลดู และถามคำถามที่เตรียมไว้</span></div></div>'+
+   '<div class="step"><div class="num">3</div><div class="ft"><b>หลังกลับบ้าน</b><span>บันทึกคำสั่งหมอ วันนัดหน้า ยา และอาการที่ต้องเฝ้าดู</span></div></div>'+
+   '</div></div>';
+ if(DATA.appts.length){var a=DATA.appts[0];
+  h+='<div class="card"><h3>'+ic('calendar',18)+' นัดใกล้ถึง</h3><div class="appt'+(a.soon?' soon':'')+'"><div class="ad">'+esc(a.who)+'</div><div class="am">'+esc(a.date)+' · '+esc(a.place)+' ('+esc(a.dept)+')</div></div><button class="btn ghost sm" style="width:100%" onclick="go(\'appts\')">ดูนัดทั้งหมด</button></div>';
+ }
+ h+=SAFE;
+ return h;
+}
+
+/* ---------- MEMBERS ---------- */
+function memberHasSoonAppt(name){return DATA.appts.some(function(a){return a.who===name&&a.soon;});}
+function vMembers(){
+ var h='<h1>'+ic('users',22)+' คนในบ้าน</h1>'+MOCKBAR;
+ DATA.members.forEach(function(m){
+  var badges='';
+  if(m.allergy.some(function(a){return a&&a!=='ไม่ทราบ';}))badges+='<span class="badge allergy">'+ic('alert',13)+' แพ้ยา</span>';
+  if(m.chronic.length)badges+='<span class="badge chronic">โรคประจำตัว</span>';
+  if(memberHasSoonAppt(m.name))badges+='<span class="badge appt">'+ic('calendar',13)+' มีนัดใกล้ถึง</span>';
+  badges+='<span class="badge right">'+ic('idcard',13)+' '+esc(m.right.type.split(' ')[0])+'</span>';
+  h+='<div class="member"><div class="top"><div class="av">'+ic('user',24)+'</div><div><div class="nm">'+esc(m.name)+'</div><div class="ag">'+esc(m.role)+' · อายุ '+m.age+' ปี</div></div></div>'+
+    '<div class="badges">'+badges+'</div>'+
+    '<div class="kv"><b>ผู้ดูแล:</b> '+esc(m.caretaker)+' · '+esc(m.phone)+'</div>'+
+    '<div class="kv"><b>แพ้ยา:</b> '+esc(m.allergy.length?m.allergy.join(', '):'ไม่มีข้อมูล')+'</div>'+
+    '<div class="kv"><b>โรคประจำตัว:</b> '+esc(m.chronic.length?m.chronic.join(', '):'ไม่มีข้อมูล')+'</div>'+
+    '<div class="kv"><b>ยาประจำ:</b> '+esc(m.meds.length?m.meds.join(', '):'ไม่มีข้อมูล')+'</div>'+
+    '<button class="btn soft sm" style="width:100%;margin-top:10px" onclick="ECSEL=\''+m.id+'\';go(\'emergency\')">'+ic('alert',16)+' ดูข้อมูลฉุกเฉินของคนนี้</button></div>';
+ });
+ h+='<div class="note">"ยาประจำ" เป็นการบันทึกรายการที่ผู้ใช้กรอกเองเท่านั้น ระบบไม่แนะนำ ไม่ปรับ และไม่ประเมินยาใด ๆ</div>'+SAFE;
+ return h;
+}
+
+/* ---------- 2. EMERGENCY (ข้อมูลฉุกเฉิน) ---------- */
+var ECSEL='p1';
+function ecText(m){
+ return 'ข้อมูลฉุกเฉิน (ตัวอย่าง)\n'+
+  'ชื่อ: '+m.name+'\nอายุ: '+m.age+' ปี\n'+
+  'แพ้ยา: '+(m.allergy.length?m.allergy.join(', '):'ไม่มีข้อมูล')+'\n'+
+  'โรคประจำตัว: '+(m.chronic.length?m.chronic.join(', '):'ไม่มีข้อมูล')+'\n'+
+  'ยาที่ใช้ประจำ: '+(m.meds.length?m.meds.join(', '):'ไม่มีข้อมูล')+'\n'+
+  'สิทธิรักษา: '+m.right.type+'\nรพ.ตามสิทธิ: '+m.right.hospital+'\n'+
+  'ประวัติสำคัญ: '+m.history+'\nผู้ดูแล/ลูกหลาน: '+m.caretaker+' '+m.phone+'\n'+
+  'หมายเหตุ: '+m.note+'\n— ใช้แสดงข้อมูลสำคัญ ไม่ใช่เอกสารทางการแพทย์ —';
+}
+function vEmergency(){
+ var opts=DATA.members.map(function(m){return '<option value="'+m.id+'"'+(m.id===ECSEL?' selected':'')+'>'+esc(m.name)+'</option>';}).join('');
+ var m=curMemberById(ECSEL);
+ var h='<h1>'+ic('alert',22)+' ข้อมูลฉุกเฉิน</h1>'+
+  '<p class="herosub">ข้อมูลสำคัญสำหรับเปิดให้หมอ พยาบาล หรือคนช่วยเหลือดูได้เร็ว</p>'+
+  '<label>เลือกคนในบ้าน</label><select class="select" onchange="ECSEL=this.value;go(\'emergency\',false)">'+opts+'</select>';
+ h+='<div class="ec"><div class="top"><div class="nm">'+esc(m.name)+'</div><div class="ag">อายุ '+m.age+' ปี · '+esc(m.role)+'</div></div><div class="body">'+
+   '<div class="row hi"><div class="lb">แพ้ยา</div><div class="vl">'+esc(m.allergy.length?m.allergy.join(', '):'ไม่มีข้อมูล')+'</div></div>'+
+   '<div class="row"><div class="lb">โรคประจำตัว</div><div class="vl">'+esc(m.chronic.length?m.chronic.join(', '):'ไม่มีข้อมูล')+'</div></div>'+
+   '<div class="row"><div class="lb">ยาประจำ</div><div class="vl">'+esc(m.meds.length?m.meds.join(', '):'ไม่มีข้อมูล')+'</div></div>'+
+   '<div class="row"><div class="lb">สิทธิรักษา</div><div class="vl">'+esc(m.right.type)+'</div></div>'+
+   '<div class="row"><div class="lb">ผู้ดูแล</div><div class="vl">'+esc(m.caretaker)+' · '+esc(m.phone)+'</div></div>'+
+   '<div class="row"><div class="lb">หมายเหตุ</div><div class="vl">'+esc(m.note)+'</div></div>'+
+   '</div></div>';
+ h+='<div class="note center">ใช้สำหรับแสดงข้อมูลสำคัญ ไม่ใช่เอกสารทางการแพทย์</div>';
+ h+='<div class="optrow" style="margin:12px 0"><button onclick="copyText(ecText(curMemberById(ECSEL)))">'+ic('copy',16)+' คัดลอก</button><button onclick="window.print()">'+ic('printer',16)+' พิมพ์</button></div>';
+ h+='<button class="lineBtn" onclick="lineShare(ecText(curMemberById(ECSEL)))">'+ic('message',18)+' ส่ง LINE ให้ลูกหลาน</button>';
+ h+=SAFE;
+ return h;
+}
+
+/* ---------- 3. SUMMARY hub ---------- */
+function vSummary(){
+ return '<h1>'+ic('file',22)+' สรุปให้หมอ</h1>'+
+  '<p class="herosub">เลือกแบบสรุปที่ต้องการ — ทุกแบบช่วย "จัดข้อมูล" ให้เล่าหมอง่ายขึ้น โดยไม่วินิจฉัยและไม่แนะนำยา</p>'+WARM+
+  '<div class="bigchoice">'+
+   '<button class="bc-gold" onclick="go(\'goldbrief\')"><span class="ic">'+ic('bolt',24)+'</span><span class="tx"><b>สรุปให้หมอ 30 วินาที</b><span>สั้น ให้พยาบาล/หมออ่านเร็วตอนคิวเยอะ (บัตรทอง)</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-teal" onclick="go(\'brief\')"><span class="ic">'+ic('file',24)+'</span><span class="tx"><b>เตรียมข้อมูลก่อนพบหมอ (ละเอียด)</b><span>ตอบคำถามทีละข้อ ได้ข้อความครบ</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-violet" onclick="go(\'second\')"><span class="ic">'+ic('search',24)+'</span><span class="tx"><b>ถามความเห็นหมออีกแห่ง</b><span>จัดคำถาม+ข้อมูลสำหรับปรึกษาเพิ่ม (Second Opinion)</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+  '</div>'+SAFE;
+}
+
+/* ---------- 3a. สรุปให้หมอ 30 วินาที ---------- */
+function vGoldBrief(){
+ var h='<h1>'+ic('bolt',22)+' สรุปให้หมอ 30 วินาที</h1>'+
+  '<p class="herosub">สรุปสั้น ให้พยาบาล/หมออ่านเร็ว ๆ ตอนคิวเยอะ — ดึงข้อมูลสำคัญของคนในบ้านให้อัตโนมัติ</p>'+SAFE;
+ h+='<label>เตรียมให้ใคร</label><select class="select" id="gb_who">'+DATA.members.map(function(m){return '<option data-id="'+m.id+'">'+esc(m.name)+'</option>';}).join('')+'</select>';
+ h+='<label>อาการหลักวันนี้</label><textarea id="gb_main" placeholder="เช่น เวียนหัวมา 2 วัน (เล่าตามจริง)"></textarea>';
+ h+='<label>คำถามที่อยากถามหมอ (ถ้ามี)</label><textarea id="gb_ask" placeholder="เช่น คิวผ่าตัดเร็วกว่านี้ได้ไหม / ต้องเฝ้าดูอาการอะไร"></textarea>';
+ h+='<button class="btn gold block" style="margin-top:13px" onclick="genGold()">'+ic('bolt',18)+' สร้างสรุป 30 วินาที</button><div id="gbOut"></div>';
+ return h;
+}
+function genGold(){
+ var sel=$('gb_who');var m=curMemberById(sel.options[sel.selectedIndex].getAttribute('data-id'));
+ var main=($('gb_main').value||'').trim();var ask=($('gb_ask').value||'').trim();
+ if(!main){toast('กรอก "อาการหลักวันนี้" ก่อน');return;}
+ var t='● อาการหลัก: '+main+'\n● ผู้ป่วย: '+m.name+' อายุ '+m.age+' ปี\n'+
+  '● โรคประจำตัว: '+(m.chronic.length?m.chronic.join(', '):'ไม่มีข้อมูล')+'\n'+
+  '● แพ้ยา: '+(m.allergy.length?m.allergy.join(', '):'ไม่มีข้อมูล')+'\n'+
+  '● ยาที่กินอยู่: '+(m.meds.length?m.meds.join(', '):'ไม่มีข้อมูล')+'\n'+
+  '● สิทธิ: '+m.right.type+'\n● เบอร์ผู้ดูแล: '+m.caretaker+' '+m.phone+'\n'+
+  (ask?('● คำถามที่อยากถามหมอ: '+ask+'\n'):'')+'● ใบยา/ผลตรวจล่าสุด: เตรียมไปด้วย (ดูแฟ้มเอกสาร)';
+ $('gbOut').innerHTML='<div class="gcard"><div class="top"><b>สรุป 30 วินาที</b><span>สำหรับเปิดให้พยาบาล/หมอดู</span></div><div class="body" id="gbText">'+esc(t)+'</div></div>'+
+   '<div class="optrow"><button onclick="copyText(document.getElementById(\'gbText\').innerText)">'+ic('copy',16)+' คัดลอก</button><button onclick="window.print()">'+ic('printer',16)+' พิมพ์สรุปให้หมอ</button></div>'+
+   '<button class="lineBtn" style="margin-top:9px" onclick="lineShare(document.getElementById(\'gbText\').innerText)">'+ic('message',18)+' ส่ง LINE ให้ลูกหลาน</button>'+
+   '<div class="safebar" style="margin-top:11px"><span class="si">'+ic('info',18)+'</span><span>เป็นการ <b>รวบรวมข้อมูล</b> ที่คุณกรอก/บันทึกไว้ ไม่ใช่การวินิจฉัย ไม่บอกระดับความรุนแรง และไม่แนะนำยา</span></div>';
+ $('gbOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- 3b. เตรียมข้อมูลก่อนพบหมอ (ละเอียด) ---------- */
+var BR={};
+function brSet(k,v,el){BR[k]=v;el.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===el);});}
+function vBrief(){
+ BR={fever:'',breath:''};
+ var h='<h1>'+ic('file',22)+' เตรียมข้อมูลก่อนพบหมอ</h1>'+
+  '<p class="herosub">ตอบเท่าที่รู้ ระบบจะรวมเป็นข้อความให้ยื่นหมอ <b>โดยไม่วินิจฉัยโรค</b></p>'+SAFE;
+ h+='<label>เตรียมให้ใคร</label><select class="select" id="br_who">'+DATA.members.map(function(m){return '<option data-id="'+m.id+'">'+esc(m.name)+'</option>';}).join('')+'</select>';
+ h+='<label>วันนี้มาด้วยเรื่องอะไร</label><textarea id="br_reason" placeholder="เช่น เวียนหัว / ปวดท้อง"></textarea>';
+ h+='<label>เริ่มเป็นเมื่อไหร่</label><input type="text" id="br_since" placeholder="เช่น 2 วันก่อน">';
+ h+='<label>อาการเปลี่ยนอย่างไร</label><input type="text" id="br_change" placeholder="เช่น เป็นมากขึ้นตอนเช้า">';
+ h+='<label>กินยาอะไรมาแล้วบ้าง</label><textarea id="br_meds" placeholder="บันทึกเฉย ๆ ระบบไม่แนะนำยา"></textarea>';
+ h+='<label>มีไข้ไหม</label><div class="optrow"><button onclick="brSet(\'fever\',\'มีไข้\',this)">มีไข้</button><button onclick="brSet(\'fever\',\'ไม่มีไข้\',this)">ไม่มีไข้</button><button onclick="brSet(\'fever\',\'ไม่แน่ใจ\',this)">ไม่แน่ใจ</button></div>';
+ h+='<label>หายใจเหนื่อยไหม</label><div class="optrow"><button onclick="brSet(\'breath\',\'เหนื่อย\',this)">เหนื่อย</button><button onclick="brSet(\'breath\',\'ปกติ\',this)">ปกติ</button><button onclick="brSet(\'breath\',\'ไม่แน่ใจ\',this)">ไม่แน่ใจ</button></div>';
+ h+='<label>ปวดตรงไหน (ถ้ามี)</label><input type="text" id="br_pain" placeholder="เช่น ท้องด้านขวา">';
+ h+='<button class="btn block" style="margin-top:14px" onclick="genBrief()">'+ic('file',18)+' สร้างสรุปสำหรับยื่นหมอ</button><div id="brOut"></div>';
+ return h;
+}
+function genBrief(){
+ var sel=$('br_who');var m=curMemberById(sel.options[sel.selectedIndex].getAttribute('data-id'));
+ var reason=($('br_reason').value||'').trim();
+ if(!reason){toast('กรอก "วันนี้มาด้วยเรื่องอะไร" ก่อน');return;}
+ var t='สรุปข้อมูลสำหรับพบแพทย์ (ผู้ป่วย/ผู้ดูแลกรอกเอง)\n';
+ t+='• ผู้ป่วย: '+m.name+' อายุ '+m.age+' ปี\n• มาด้วยเรื่อง: '+reason+'\n';
+ var g=function(id){return ($(id).value||'').trim();};
+ if(g('br_since'))t+='• เริ่มเป็น: '+g('br_since')+'\n';
+ if(g('br_change'))t+='• ลักษณะอาการ: '+g('br_change')+'\n';
+ if(BR.fever)t+='• ไข้: '+BR.fever+'\n';
+ if(BR.breath)t+='• การหายใจ: '+BR.breath+'\n';
+ if(g('br_pain'))t+='• ตำแหน่งที่ปวด: '+g('br_pain')+'\n';
+ if(g('br_meds'))t+='• ยา/ที่กินมาแล้ว: '+g('br_meds')+'\n';
+ if(m.allergy.some(function(a){return a&&a!=='ไม่ทราบ';}))t+='• ประวัติแพ้ยา: '+m.allergy.join(', ')+'\n';
+ if(m.chronic.length)t+='• โรคประจำตัว: '+m.chronic.join(', ')+'\n';
+ if(m.meds.length)t+='• ยาประจำ: '+m.meds.join(', ')+'\n';
+ t+='• สิทธิรักษา: '+m.right.type+'\n\n(ข้อมูลนี้ผู้ป่วย/ผู้ดูแลกรอกเองเพื่อช่วยเล่าให้แพทย์ ไม่ใช่การวินิจฉัยโรค และไม่ใช่คำแนะนำการใช้ยา)';
+ $('brOut').innerHTML='<div class="brief" id="brText">'+esc(t)+'</div>'+
+   '<div class="optrow"><button onclick="copyText(document.getElementById(\'brText\').innerText)">'+ic('copy',16)+' คัดลอก</button><button onclick="window.print()">'+ic('printer',16)+' พิมพ์สรุปให้หมอ</button></div>'+
+   '<button class="lineBtn" style="margin-top:9px" onclick="lineShare(document.getElementById(\'brText\').innerText)">'+ic('message',18)+' ส่ง LINE ให้ลูกหลาน</button>'+
+   '<div class="safebar" style="margin-top:11px"><span class="si">'+ic('info',18)+'</span><span>ระบบ <b>ไม่สรุปว่าเป็นโรคอะไร</b> ไม่บอกระดับความรุนแรง และไม่แนะนำยา</span></div>';
+ $('brOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- 3c. ถามความเห็นหมออีกแห่ง (step wizard) ---------- */
+var SO={step:0,id:'p1',now:'',long:'',next:'',prev:'',impact:'',q:''};
+function vSecond(){
+ SO={step:0,id:DATA.members[0].id,now:'',long:'',next:'',prev:'',impact:'',q:''};
+ return renderSO();
+}
+function soField(id){var e=$(id);return e?(e.value||'').trim():'';}
+function soSave(){
+ if($('so_now'))SO.now=soField('so_now');
+ if($('so_long'))SO.long=soField('so_long');
+ if($('so_prev'))SO.prev=soField('so_prev');
+ if($('so_next'))SO.next=soField('so_next');
+ if($('so_impact'))SO.impact=soField('so_impact');
+ if($('so_q'))SO.q=soField('so_q');
+ if($('so_who'))SO.id=$('so_who').options[$('so_who').selectedIndex].getAttribute('data-id');
+}
+function soGo(d){soSave();SO.step+=d;if(SO.step<0)SO.step=0;$('main').innerHTML=renderSO();window.scrollTo(0,0);}
+var SO_STEPS=6;
+function soProg(){var h='<div class="prog">';for(var i=0;i<SO_STEPS;i++)h+='<i class="'+(i<SO.step?'done':(i===SO.step?'on':''))+'"></i>';return h+'</div>';}
+function soNav(last){
+ var h='<div class="navrow">';
+ if(SO.step>0)h+='<button class="btn ghost" onclick="soGo(-1)">'+ic('arrow',18,' style="transform:rotate(180deg)"')+' ย้อนกลับ</button>';
+ if(!last)h+='<button class="btn" onclick="soGo(1)">ถัดไป '+ic('arrow',18)+'</button>';
+ return h+'</div>';
+}
+function renderSO(){
+ var s=SO.step;
+ var head='<h1>'+ic('search',22)+' ถามความเห็นหมออีกแห่ง</h1>'+
+  '<p class="herosub">ถ้าคิวนัดนาน หรืออยากปรึกษาหมออีกแห่ง ระบบช่วย <b>จัดคำถามและข้อมูล</b> ให้ — <b>ไม่ได้บอกว่าควรเปลี่ยนหมอหรือเปลี่ยน รพ.</b> <span class="mut">(Second Opinion)</span></p>'+
+  SAFE+soProg()+'<div class="stepno">ขั้นที่ '+(s+1)+' จาก '+SO_STEPS+'</div>';
+ var body='';
+ if(s===0){
+  body='<div class="card"><h3>'+ic('user',18)+' เลือกคน</h3><label>เตรียมให้ใคร</label>'+
+   '<select class="select" id="so_who">'+DATA.members.map(function(m){return '<option data-id="'+m.id+'"'+(m.id===SO.id?' selected':'')+'>'+esc(m.name)+'</option>';}).join('')+'</select></div>'+soNav(false);
+ } else if(s===1){
+  body='<div class="card"><h3>เล่าอาการตอนนี้</h3><label>อาการปัจจุบัน</label><textarea id="so_now" placeholder="เล่าตามจริง">'+esc(SO.now)+'</textarea>'+
+   '<label>เป็นมานานแค่ไหน</label><input type="text" id="so_long" placeholder="เช่น 3 เดือน" value="'+esc(SO.long)+'"></div>'+soNav(false);
+ } else if(s===2){
+  body='<div class="card"><h3>คิวนัด / หมอเดิมบอกอะไร</h3><label>หมอเดิมแนะนำอะไรไว้</label><textarea id="so_prev" placeholder="บันทึกสิ่งที่หมอบอก (ตามที่จำได้)">'+esc(SO.prev)+'</textarea>'+
+   '<label>นัดครั้งหน้าเมื่อไหร่</label><input type="text" id="so_next" placeholder="เช่น อีก 3 เดือน" value="'+esc(SO.next)+'"></div>'+soNav(false);
+ } else if(s===3){
+  body='<div class="card"><h3>กระทบชีวิตประจำวันอย่างไร</h3><label>เล่าผลกระทบ</label><textarea id="so_impact" placeholder="เช่น เดินไกลไม่ไหว นอนไม่หลับ ทำงานบ้านลำบาก">'+esc(SO.impact)+'</textarea></div>'+soNav(false);
+ } else if(s===4){
+  body='<div class="card"><h3>คำถามที่อยากถามหมออีกแห่ง</h3>'+
+   '<div class="note" style="margin:0 0 8px"><b>ทางเลือกที่ครอบครัวอาจสอบถามหมอ</b> (เลือกถามได้ ไม่ใช่คำแนะนำ):</div>'+
+   '<ul class="clean ask"><li>คิวนัดครั้งหน้าเร็วกว่านี้ได้ไหม</li><li>ระหว่างรอ ควรสังเกตอาการอะไรเป็นพิเศษ</li><li>ขอใบส่งตัว/เอกสารเพื่อปรึกษาความเห็นที่สองได้ไหม</li><li>มีทางเลือกการดูแล/ตรวจเพิ่มอะไรบ้าง</li></ul>'+
+   '<label>คำถามของคุณเอง</label><textarea id="so_q" placeholder="พิมพ์คำถามที่อยากถาม">'+esc(SO.q)+'</textarea></div>'+soNav(false);
+ } else if(s===5){
+  body='<div class="card"><h3>'+ic('check',18)+' สร้างชุดข้อมูล</h3><p class="small mut">กดปุ่มเพื่อรวมข้อมูลทั้งหมดเป็นข้อความสำหรับปรึกษาหมออีกแห่ง</p>'+
+   '<button class="btn violet block" onclick="genSecond()">'+ic('search',18)+' สร้างชุดข้อมูล</button></div>'+
+   '<div id="soOut"></div>'+soNav(true);
+ }
+ return head+body;
+}
+function genSecond(){
+ soSave();var m=curMemberById(SO.id);
+ if(!SO.now){toast('กรุณากรอก "อาการปัจจุบัน" ในขั้นที่ 2');return;}
+ var t='ข้อมูลสำหรับปรึกษาความเห็นเพิ่มเติม (ผู้ป่วย/ผู้ดูแลจัดเอง)\n';
+ t+='• ผู้ป่วย: '+m.name+' อายุ '+m.age+' ปี\n• อาการปัจจุบัน: '+SO.now+'\n';
+ if(SO.long)t+='• เป็นมานาน: '+SO.long+'\n';
+ if(SO.impact)t+='• กระทบชีวิตประจำวัน: '+SO.impact+'\n';
+ if(SO.prev)t+='• หมอเดิมแนะนำ: '+SO.prev+'\n';
+ if(SO.next)t+='• นัดครั้งหน้า: '+SO.next+'\n';
+ if(m.chronic.length)t+='• โรคประจำตัว: '+m.chronic.join(', ')+'\n';
+ if(m.allergy.some(function(a){return a&&a!=='ไม่ทราบ';}))t+='• แพ้ยา: '+m.allergy.join(', ')+'\n';
+ if(m.meds.length)t+='• ยาประจำ: '+m.meds.join(', ')+'\n';
+ t+='• ผลตรวจ/เอกสารที่มี: เตรียมไปด้วย (ดูแฟ้มเอกสาร)\n';
+ if(SO.q)t+='• คำถามที่อยากถาม: '+SO.q+'\n';
+ t+='\n(ชุดข้อมูลนี้ช่วยให้เล่าให้หมออีกแห่งเข้าใจเร็วขึ้น ไม่ใช่การวินิจฉัย ไม่ใช่คำแนะนำการรักษา และไม่ได้บอกให้เปลี่ยนหมอหรือ รพ.)';
+ $('soOut').innerHTML='<div class="brief" id="soText">'+esc(t)+'</div>'+
+   '<div class="optrow"><button onclick="copyText(document.getElementById(\'soText\').innerText)">'+ic('copy',16)+' คัดลอก</button><button onclick="window.print()">'+ic('printer',16)+' พิมพ์</button></div>'+
+   '<button class="lineBtn" style="margin-top:9px" onclick="lineShare(document.getElementById(\'soText\').innerText)">'+ic('message',18)+' ส่ง LINE ให้ลูกหลาน</button>'+
+   '<div class="safebar" style="margin-top:11px"><span class="si">'+ic('info',18)+'</span><span>ระบบช่วย <b>จัดคำถามและข้อมูล</b> เท่านั้น ไม่ตัดสินใจเรื่องการรักษาหรือการเลือกสถานพยาบาลแทนคุณ — การตัดสินใจทั้งหมดอยู่ที่แพทย์และครอบครัว</span></div>';
+ $('soOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- 4. CAREGIVER ---------- */
+function vCaregiver(){
+ var opts=DATA.members.map(function(m){return '<option data-id="'+m.id+'">'+esc(m.name)+'</option>';}).join('');
+ var h='<h1>'+ic('message',22)+' ส่งข้อมูลให้ลูกหลาน</h1>'+
+  '<p class="herosub">ถ้าวันนั้นลูกหลานไม่ได้ไปด้วย — สร้างข้อความ LINE ให้คนที่พาผู้ป่วยไป รพ. เปิดให้พยาบาล/หมอดูได้</p>'+SAFE;
+ h+='<label>พาใครไป</label><select class="select" id="cg_who">'+opts+'</select>';
+ h+='<label>ไปโรงพยาบาล/คลินิกไหน</label><input type="text" id="cg_place" value="โรงพยาบาลตัวอย่าง">';
+ h+='<label>ใบนัด/เอกสารอยู่ไหน</label><input type="text" id="cg_doc" value="แฟ้มสีฟ้า">';
+ h+='<button class="btn green block" style="margin-top:13px" onclick="genCare()">'+ic('message',18)+' สร้างข้อความ LINE</button><div id="cgOut"></div>';
+ return h;
+}
+function genCare(){
+ var sel=$('cg_who');var m=curMemberById(sel.options[sel.selectedIndex].getAttribute('data-id'));
+ var place=($('cg_place').value||'โรงพยาบาลตัวอย่าง').trim();var doc=($('cg_doc').value||'แฟ้มสีฟ้า').trim();
+ var allergy=m.allergy.some(function(a){return a&&a!=='ไม่ทราบ';})?('แพ้ยา '+m.allergy.join(', ')):'ไม่มีข้อมูลแพ้ยา';
+ var t='วันนี้พา'+m.name+'ไป'+place+' รบกวนเปิดหน้าสรุปให้พยาบาล/หมอดูนะครับ\nข้อมูลสำคัญ:\n'+
+  '• '+allergy+'\n'+(m.chronic.length?('• โรคประจำตัว: '+m.chronic.join(', ')+'\n'):'')+(m.meds.length?('• ยาประจำ: '+m.meds.join(', ')+'\n'):'')+
+  '• สิทธิ: '+m.right.type+'\n• ใบนัดอยู่ใน'+doc+'\n• เบอร์ติดต่อกลับ: '+m.phone+'\nถ้ามีอะไรโทรหาผมได้เลยครับ';
+ $('cgOut').innerHTML='<div class="brief" id="cgText">'+esc(t)+'</div>'+
+   '<button class="lineBtn" onclick="lineShare(document.getElementById(\'cgText\').innerText)">'+ic('message',18)+' ส่งทาง LINE</button>'+
+   '<button class="btn soft block" onclick="copyText(document.getElementById(\'cgText\').innerText)">'+ic('copy',16)+' คัดลอกข้อความ</button>'+
+   '<div class="safebar" style="margin-top:6px"><span class="si">'+ic('info',18)+'</span><span>ข้อความนี้เป็น <b>การส่งต่อข้อมูล</b> ที่ครอบครัวบันทึกไว้ ไม่ใช่คำวินิจฉัยหรือคำแนะนำการรักษา</span></div>';
+ $('cgOut').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- 5. RIGHTS ---------- */
+function copyPrepDocs(){copyText('เอกสารที่ควรเตรียมไป รพ.: '+DATA.prepDocs.join(', '));}
+function vRights(){
+ var h='<h1>'+ic('idcard',22)+' สิทธิรักษา</h1>'+MOCKBAR+
+  '<p class="herosub">สิทธิการรักษา โรงพยาบาลตามสิทธิ และเอกสารที่ควรเตรียมของแต่ละคน</p>';
+ DATA.members.forEach(function(m){
+  h+='<div class="rights"><div class="rt">'+ic('user',18)+' '+esc(m.name)+'</div>'+
+    '<div class="rk"><b>สิทธิ:</b> '+esc(m.right.type)+'</div>'+
+    '<div class="rk"><b>รพ.ตามสิทธิ:</b> '+esc(m.right.hospital)+'</div>'+
+    (m.right.primary&&m.right.primary!=='-'?'<div class="rk"><b>หน่วยบริการปฐมภูมิ:</b> '+esc(m.right.primary)+'</div>':'')+
+    '<div class="rk"><b>เบอร์ติดต่อ:</b> '+esc(m.right.phone)+(m.right.hotline&&m.right.hotline!=='-'?(' · '+esc(m.right.hotline)):'')+'</div></div>';
+ });
+ h+='<div class="card"><h3>'+ic('prep',18)+' เอกสารที่ควรเตรียมไป รพ.</h3><ul class="clean">'+DATA.prepDocs.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>'+
+   '<button class="btn soft sm" style="width:100%;margin-top:8px" onclick="copyPrepDocs()">'+ic('copy',16)+' คัดลอกรายการเอกสาร</button></div>';
+ h+='<div class="note">ข้อมูลสิทธิ/โรงพยาบาล/เบอร์ทั้งหมดเป็นตัวอย่างสมมติ — ของจริงให้ตรวจกับหน่วยบริการหรือสายด่วน สปสช. 1330</div>'+SAFE;
+ return h;
+}
+
+/* ---------- DOCS ---------- */
+function vDocs(){
+ var h='<h1>'+ic('folder',22)+' แฟ้มเอกสารสุขภาพ</h1>'+MOCKBAR+
+  '<p class="herosub">ที่เก็บเอกสารสำคัญของครอบครัว (เดโม — เป็นตัวอย่างทั้งหมด)</p>';
+ DATA.docs.forEach(function(d){
+  h+='<div class="doc"><div class="di">'+ic(d.icon,24)+'</div><div><div class="dt">'+esc(d.cat)+'</div><div class="dm">'+d.n+' รายการ (ตัวอย่าง)</div></div><span class="ph">ตัวอย่าง</span></div>';
+ });
+ h+='<button class="btn ghost block" onclick="toast(\'เดโม — ยังไม่เปิดให้อัปโหลดจริง\')">'+ic('plus',18)+' เพิ่มเอกสาร (ตัวอย่าง)</button>';
+ h+='<div class="safebar"><span class="si">'+ic('lock',18)+'</span><span>ข้อมูลสุขภาพเป็น <b>ข้อมูลอ่อนไหว</b> — ในเดโมห้ามใส่รูป/เอกสารจริง · เวอร์ชันจริงต้องมีระบบยินยอม ลบข้อมูล และจำกัดสิทธิ์เข้าถึง</span></div>'+homeBtn();
+ return h;
+}
+
+/* ---------- APPTS ---------- */
+function vAppts(){
+ var h='<h1>'+ic('calendar',22)+' นัดหมอ</h1>'+MOCKBAR;
+ DATA.appts.forEach(function(a){
+  h+='<div class="appt'+(a.soon?' soon':'')+'"><div class="ad">'+esc(a.who)+(a.soon?' <span class="pill" style="background:#fef3c7;color:#b45309">ใกล้ถึง</span>':'')+'</div>'+
+    '<div class="am">'+ic('calendar',15)+' '+esc(a.date)+'</div><div class="am">'+ic('hospital',15)+' '+esc(a.place)+' · '+esc(a.dept)+'</div>'+
+    '<div class="am">'+ic('check',15)+' เตรียม: '+esc(a.prep)+'</div><div class="am">'+ic('truck',15)+' พาไปโดย: '+esc(a.by)+'</div></div>';
+ });
+ h+='<button class="btn ghost block" onclick="toast(\'เดโม — ยังไม่เชื่อมปฏิทินจริง\')">'+ic('plus',18)+' เพิ่มนัด (ตัวอย่าง)</button>';
+ h+='<div class="note">การแจ้งเตือนในเดโมเป็นตัวอย่าง ยังไม่เชื่อมปฏิทินหรือแจ้งเตือนจริง</div>'+homeBtn();
+ return h;
+}
+
+/* ---------- HOWTO ---------- */
+function vHowto(){
+ var h='<h1>'+ic('book',22)+' วิธีใช้งาน</h1>'+
+  '<div class="safebar"><span class="si">'+ic('alert',18)+'</span><span><b>ระบบนี้ไม่ใช่แพทย์ AI</b> — '+SAFE_TXT+'</span></div>'+WARM;
+ h+='<div class="card"><h3>นี่คืออะไร?</h3><p class="small" style="margin-top:4px">ผู้ช่วยครอบครัวไทยที่ใช้ <b>บัตรทอง/โรงพยาบาลรัฐ</b> ให้เตรียมข้อมูล (แพ้ยา โรคประจำตัว ยาเดิม อาการล่าสุด) และคำถามที่ควรถามหมอ ให้พร้อมก่อนถึงคิวตรวจ</p></div>';
+ h+='<div class="card"><h3>'+ic('map',18)+' 3 ช่วง รอบการไปหาหมอ</h3><div class="flow">'+
+   '<div class="step"><div class="num">1</div><div class="ft"><b>ก่อนไป รพ.</b><span>เตรียมบัตรประชาชน บัตรทอง ใบนัด ใบยา ผลตรวจ</span></div></div>'+
+   '<div class="step"><div class="num">2</div><div class="ft"><b>ระหว่างพบหมอ</b><span>เปิดสรุป 1 หน้าให้หมอ/พยาบาลดู และถามคำถามที่เตรียมไว้</span></div></div>'+
+   '<div class="step"><div class="num">3</div><div class="ft"><b>หลังกลับบ้าน</b><span>บันทึกคำสั่งหมอ วันนัดหน้า ยา และอาการที่ต้องเฝ้าดู</span></div></div></div></div>';
+ h+='<div class="card"><h3>'+ic('bolt',18)+' สรุปให้หมอ 30 วินาที</h3><ul class="clean"><li>เลือกคนในบ้าน + กรอกอาการหลัก</li><li>ได้สรุปสั้น เปิดให้พยาบาล/หมอดู หรือพิมพ์ออกมา</li></ul></div>';
+ h+='<div class="card"><h3>ข้อจำกัดของระบบ</h3><ul class="clean dont"><li>ไม่วินิจฉัยโรค</li><li>ไม่แนะนำ/หยุด/เพิ่ม/ลดยา</li><li>ไม่บอกระดับความรุนแรง</li><li>ไม่บอกให้เลือกวิธีรักษาหรือสถานพยาบาลแทนคุณ</li><li>ไม่ใช้แทนแพทย์หรือโรงพยาบาล</li></ul></div>'+homeBtn();
+ return h;
+}
+
+/* ---------- PRIVACY ---------- */
+function vPrivacy(){
+ return '<h1>'+ic('lock',22)+' ความเป็นส่วนตัว</h1>'+
+  '<div class="safebar"><span class="si">'+ic('lock',18)+'</span><span>ข้อมูลสุขภาพเป็น <b>ข้อมูลอ่อนไหว</b> ตามกฎหมาย (PDPA) — เดโมนี้ใช้ข้อมูลสมมติ ไม่เก็บข้อมูลจริง</span></div>'+
+  '<div class="card"><h3>ในเดโมนี้</h3><ul class="clean"><li>ทำงานบนเครื่องคุณ ไม่มีเซิร์ฟเวอร์เก็บข้อมูล</li><li>ข้อมูลทั้งหมดเป็นตัวอย่างสมมติ</li><li>ไม่ขอเลขบัตรประชาชน เบอร์จริง หรือรูปเอกสารจริง</li></ul></div>'+
+  '<div class="card"><h3>เวอร์ชันจริง (production) จะมี</h3><ul class="clean">'+
+   '<li><b>ขอความยินยอม (Consent)</b> ก่อนเก็บข้อมูลจริง</li><li><b>ลบข้อมูลได้</b> (Delete) เมื่อผู้ใช้ต้องการ</li>'+
+   '<li><b>ดาวน์โหลดข้อมูลของตัวเองได้</b> (Export)</li><li><b>ไม่แชร์ข้อมูลส่วนตัว</b>โดยไม่ได้รับอนุญาต</li>'+
+   '<li>เข้ารหัสข้อมูล + จำกัดสิทธิ์เข้าถึงเฉพาะคนในบ้าน</li><li>มีนโยบายความเป็นส่วนตัวภาษาไทย</li></ul></div>'+
+  '<div class="note">ส่วนนี้เป็น "ตัวอย่างสิ่งที่ production จะมี" ยังไม่ทำงานจริงในเดโม</div>'+homeBtn();
+}
+
+/* ---------- FEEDBACK ---------- */
+var FB={};
+function fbSet(k,v,el){FB[k]=v;el.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===el);});}
+function vFeedback(){
+ FB={};
+ var h='<h1>'+ic('message',22)+' ความเห็น</h1><p class="herosub">ช่วยบอกเราว่าเข้าใจง่ายและมีประโยชน์ไหม เพื่อพัฒนาต่อ</p>'+MOCKBAR;
+ function q(t,k,opts){var b='<div class="card"><h3>'+t+'</h3><div class="optrow">';opts.forEach(function(o){b+='<button onclick="fbSet(\''+k+'\',\''+o+'\',this)">'+o+'</button>';});return b+'</div></div>';}
+ h+=q('เข้าใจไหมว่าระบบนี้ใช้ทำอะไร','understand',['เข้าใจ','งง ๆ','ไม่เข้าใจ']);
+ h+=q('สรุปให้หมอมีประโยชน์ไหม','useful',['มีมาก','พอใช้','ไม่ค่อย']);
+ h+=q('ภาษาอ่านง่ายไหม','lang',['ง่าย','ปานกลาง','ยาก']);
+ h+=q('ถ้าให้พ่อแม่ใช้ คิดว่าจะใช้ได้ไหม','parent',['ได้','ต้องช่วย','ไม่ได้']);
+ h+='<label>กังวลเรื่องข้อมูลส่วนตัวตรงไหน</label><textarea id="fb_privacy" placeholder="บอกได้เลย"></textarea>';
+ h+='<label>อยากให้เพิ่มอะไร</label><textarea id="fb_want" placeholder="ข้อเสนอแนะ"></textarea>';
+ h+='<button class="btn block" onclick="sendFb()">'+ic('message',18)+' ส่งความเห็น</button>'+homeBtn();
+ return h;
+}
+function sendFb(){
+ var rec={};for(var k in FB)rec[k]=FB[k];rec.privacy=($('fb_privacy').value||'').slice(0,500);rec.want=($('fb_want').value||'').slice(0,500);rec.t=Date.now();
+ var any=rec.privacy||rec.want;for(var k2 in FB)if(FB[k2])any=true;
+ if(!any){toast('ตอบอย่างน้อย 1 ข้อก่อน');return;}
+ try{var a=JSON.parse(localStorage.getItem('fhn_fb')||'[]');a.push(rec);localStorage.setItem('fhn_fb',JSON.stringify(a));}catch(e){}
+ $('main').innerHTML='<h1>ขอบคุณมากครับ</h1>'+MOCKBAR+'<div class="card"><p>ได้รับความเห็นแล้ว (เก็บในเครื่องนี้เท่านั้น)</p></div>'+homeBtn()+SAFE;window.scrollTo(0,0);
+}
+
+/* ---------- MORE hub ---------- */
+function vMore(){
+ return '<h1>'+ic('dots',22)+' เพิ่มเติม</h1>'+
+  '<div class="bigchoice">'+
+   '<button class="bc-teal" onclick="go(\'members\')"><span class="ic">'+ic('users',24)+'</span><span class="tx"><b>คนในบ้าน</b><span>ข้อมูลสมาชิก + สิทธิ + แพ้ยา/โรคประจำตัว</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-green" onclick="go(\'caregiver\')"><span class="ic">'+ic('message',24)+'</span><span class="tx"><b>ส่งข้อมูลให้ลูกหลาน</b><span>ข้อความ LINE สำหรับคนที่พาไป รพ.</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-blue" onclick="go(\'docs\')"><span class="ic">'+ic('folder',24)+'</span><span class="tx"><b>แฟ้มเอกสารสุขภาพ</b><span>ใบยา ผลตรวจ ใบนัด บัตรสิทธิ</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-gold" onclick="go(\'appts\')"><span class="ic">'+ic('calendar',24)+'</span><span class="tx"><b>นัดหมอ</b><span>รายการนัดและสิ่งที่ต้องเตรียม</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-violet" onclick="go(\'howto\')"><span class="ic">'+ic('book',24)+'</span><span class="tx"><b>วิธีใช้งาน</b><span>นี่คืออะไร + 3 ช่วง + ข้อจำกัด</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-slate" onclick="go(\'privacy\')"><span class="ic">'+ic('lock',24)+'</span><span class="tx"><b>ความเป็นส่วนตัว</b><span>PDPA / สิ่งที่ production จะมี</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+   '<button class="bc-slate" onclick="go(\'feedback\')"><span class="ic">'+ic('message',24)+'</span><span class="tx"><b>ความเห็น (Feedback)</b><span>บอกความเห็นเพื่อพัฒนาต่อ</span></span><span class="arrow">'+ic('arrow',22)+'</span></button>'+
+  '</div>'+SAFE;
+}
+
+/* boot */
+$('hlogo').innerHTML=ic('hospital',22);
+$('backic').innerHTML=ic('arrow',16,' style="transform:rotate(180deg)"');
+$('footdisc').innerHTML='<b>ช่วยจัดข้อมูลและเตรียมคำถามเท่านั้น · ไม่วินิจฉัยโรค · ไม่แนะนำยา · ไม่ตัดสินใจแทนแพทย์</b> · ข้อมูลในเดโมเป็นข้อมูลสมมติ · ฉุกเฉินโทร <span class="em">1669</span> หรือไปโรงพยาบาลทันที';
+renderNav();
+go('home',false);HIST=[];
+</script>
+</body>
+</html>
